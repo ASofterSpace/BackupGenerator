@@ -158,6 +158,7 @@ public class IntegrityCheckCtrl {
 				case ".keep":
 				case ".gitkeep":
 				case "__init__.py":
+				case ".lastModified":
 					return true;
 				default:
 					if (fileName.endsWith(".tlog") || fileName.endsWith(".log") ||
