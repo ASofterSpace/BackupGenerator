@@ -150,15 +150,19 @@ public class IntegrityCheckCtrl {
 			// ... and if the file name is not one that we ignore ...
 			String fileName = genericFile.getName();
 			switch (fileName) {
-				case ".nomedia":
-				case ".lock":
-				case "db.lock":
-				case "write.lock":
 				case ".fileTableLock":
-				case ".keep":
+				case ".gitignore":
 				case ".gitkeep":
-				case "__init__.py":
+				case ".keep":
 				case ".lastModified":
+				case ".lock":
+				case ".nomedia":
+				case "__init__.py":
+				case "BuildPlayer.prefs":
+				case "CHANGELOG.md":
+				case "db.lock":
+				case "gc.properties":
+				case "write.lock":
 					return true;
 				default:
 					if (fileName.endsWith(".tlog") || fileName.endsWith(".log") ||
