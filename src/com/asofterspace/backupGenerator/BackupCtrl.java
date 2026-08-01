@@ -165,13 +165,23 @@ public class BackupCtrl {
 
 		System.out.println("");
 		System.out.println("Looking for all of these targets:");
+		List<String> curOutList = new ArrayList<>();
 		for (TargetDrive possibleTarget : possibleTargets) {
-			System.out.println(possibleTarget.getName() + ".txt");
+			curOutList.add(possibleTarget.getName() + ".txt");
+		}
+		curOutList = SortUtils.sortAlphabetically(curOutList);
+		for (String cur : curOutList) {
+			System.out.println(cur);
 		}
 		System.out.println("");
 		System.out.println("In all of these drive mount points:");
+		curOutList = new ArrayList<>();
 		for (Directory driveMountPoint : driveMountPoints) {
-			System.out.println(driveMountPoint.getAbsoluteDirname());
+			curOutList.add(driveMountPoint.getAbsoluteDirname());
+		}
+		curOutList = SortUtils.sortAlphabetically(curOutList);
+		for (String cur : curOutList) {
+			System.out.println(cur);
 		}
 		System.out.println("");
 
