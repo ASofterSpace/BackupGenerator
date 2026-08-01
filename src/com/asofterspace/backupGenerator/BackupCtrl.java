@@ -177,13 +177,21 @@ public class BackupCtrl {
 
 		List<IdentifiedTarget> result = new ArrayList<>();
 
+		boolean printedSome = false;
 		for (TargetDrive possibleTarget : possibleTargets) {
 			for (Directory driveMountPoint : driveMountPoints) {
 				File targetIdFile = new File(driveMountPoint, possibleTarget.getName() + ".txt");
 				if (targetIdFile.exists()) {
-					result.add(new IdentifiedTarget(possibleTarget, driveMountPoint));
+					IdentifiedTarget target = new IdentifiedTarget(possibleTarget, driveMountPoint);
+					result.add(target);
+					System.out.println("Found these targets:");
+					System.out.println(target.toString());
+					printedSome = true;
 				}
 			}
+		}
+		if (printedSome) {
+			System.out.println("(none)");
 		}
 
 		return result;
