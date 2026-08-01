@@ -141,7 +141,7 @@ public class BackupCtrl {
 
 		// System.out.println("DEBUG callingFinalizeRun()");
 
-		String logFileName = StrUtils.replaceAll(DateUtils.serializeDate(DateUtils.now()), "-", " ") + ".log";
+		String logFileName = DateUtils.serializeDate(DateUtils.now()) + ".log";
 		TextFile logFile = new TextFile(logFileName);
 		logFile.setContent(OutputUtils.getErrorLogContent());
 		logFile.save();
@@ -322,7 +322,7 @@ public class BackupCtrl {
 			}
 
 			Directory datedDestinationToday = new Directory(destinationParent, action.getDestinationName() +
-				" (" + StrUtils.replaceAll(DateUtils.serializeDate(DateUtils.now()), "-", " ") + ")");
+				" (" + DateUtils.serializeDate(DateUtils.now()) + ")");
 
 			if (existingDestDirs.size() == replicationFactor) {
 
