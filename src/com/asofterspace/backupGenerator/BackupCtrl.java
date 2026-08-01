@@ -190,7 +190,7 @@ public class BackupCtrl {
 				}
 			}
 		}
-		if (printedSome) {
+		if (!printedSome) {
 			System.out.println("(none)");
 		}
 
