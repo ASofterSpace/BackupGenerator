@@ -185,6 +185,7 @@ public class BackupCtrl {
 		}
 		System.out.println("");
 
+		System.out.println("Found these targets:");
 		List<IdentifiedTarget> result = new ArrayList<>();
 
 		boolean printedSome = false;
@@ -194,7 +195,6 @@ public class BackupCtrl {
 				if (targetIdFile.exists()) {
 					IdentifiedTarget target = new IdentifiedTarget(possibleTarget, driveMountPoint);
 					result.add(target);
-					System.out.println("Found these targets:");
 					System.out.println(target.toString());
 					printedSome = true;
 				}
