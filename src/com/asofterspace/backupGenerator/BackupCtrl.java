@@ -427,8 +427,10 @@ public class BackupCtrl {
 		for (File sourceFile : childFiles) {
 			fileCountTracker++;
 			Long sourceSize = sourceFile.getSize();
+			long sourceSizel = 0;
 			if (sourceSize != null) {
-				fileSizeTracker += sourceSize;
+				sourceSizel = sourceSize;
+				fileSizeTracker += sourceSizel;
 			}
 
 			boolean didPause = false;
@@ -449,15 +451,31 @@ public class BackupCtrl {
 			File destFile = new File(curDestination, sourceFile.getLocalFilename());
 			// the backed up file already exists...
 			if (destFile.exists()) {
+				Long destSize = destFile.getSize();
+				long destSizel = 0;
+				if (destSize != null) {
+					destSizel = destSize;
+				}
+
+				// ... and the backend up file's size is BIGGER...
+				if (destSizel > sourceSizel) {
+					// ... report an alarm and skip backing up this file!
+					checkCounter++;
+					OutputUtils.printerrln("Already backed-up old file " + destFile.getAbsoluteFilename() +
+						" is bigger than the new " + sourceFile.getAbsoluteFilename() +
+						" - refusing to just automatically replace it!" , true);
+					continue;
+				}
+
 				Date sourceChangeDate = sourceFile.getChangeDate();
 				Date destChangeDate = destFile.getChangeDate();
-				// ... and the last update times are the same...
+				// ... however, if the last update times are the same...
 				if ((sourceChangeDate != null) && (destChangeDate != null) &&
 					DateUtils.isSameDay(sourceChangeDate, destChangeDate)) {
-					Long destSize = destFile.getSize();
+
 					// ... and the reported sizes are the same...
-					if ((sourceSize != null) && (destSize != null) && ((long) sourceSize == (long) destSize)) {
-						// ... skip backing up this file!
+					if (destSizel == sourceSizel) {
+						// ... just regularly skip backing up this file, no alarm needed!
 						checkCounter++;
 						if (reportAllActions || (checkCounter > 2048)) {
 							checkCounter = 0;
