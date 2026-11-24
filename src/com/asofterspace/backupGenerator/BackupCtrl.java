@@ -5,6 +5,7 @@
 package com.asofterspace.backupGenerator;
 
 import com.asofterspace.backupGenerator.actions.Action;
+import com.asofterspace.backupGenerator.config.FolderBasedBackupConfig;
 import com.asofterspace.backupGenerator.output.OutputUtils;
 import com.asofterspace.backupGenerator.target.IdentifiedTarget;
 import com.asofterspace.backupGenerator.target.TargetDrive;
@@ -424,6 +425,8 @@ public class BackupCtrl {
 		}
 		// System.out.println("DEBUG childFiles: [" + StrUtils.join(",", childFiles) + "]");
 
+		FolderBasedBackupConfig currentFolderBackupConfig = null;
+
 		for (File sourceFile : childFiles) {
 			fileCountTracker++;
 			Long sourceSize = sourceFile.getSize();
@@ -459,12 +462,17 @@ public class BackupCtrl {
 
 				// ... and the backend up file's size is BIGGER...
 				if (destSizel > sourceSizel) {
-					// ... report an alarm and skip backing up this file!
-					checkCounter++;
-					OutputUtils.printerrln("Already backed-up old file " + destFile.getAbsoluteFilename() +
-						" is bigger than the new " + sourceFile.getAbsoluteFilename() +
-						" - refusing to just automatically replace it!" , true);
-					continue;
+					if (currentFolderBackupConfig == null) {
+						currentFolderBackupConfig = new FolderBasedBackupConfig(curSources);
+					}
+					if (!currentFolderBackupConfig.isSmallerFileAllowed(sourceFile.getLocalFilename())) {
+						// ... report an alarm and skip backing up this file!
+						checkCounter++;
+						OutputUtils.printerrln("Already backed-up old file " + destFile.getAbsoluteFilename() +
+							" is bigger than the new " + sourceFile.getAbsoluteFilename() +
+							" - refusing to just automatically replace it!" , true);
+						continue;
+					}
 				}
 
 				Date sourceChangeDate = sourceFile.getChangeDate();
