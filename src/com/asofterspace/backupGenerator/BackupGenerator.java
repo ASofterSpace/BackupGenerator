@@ -4,6 +4,7 @@
  */
 package com.asofterspace.backupGenerator;
 
+import com.asofterspace.backupGenerator.config.FolderBasedBackupConfigCtrl;
 import com.asofterspace.backupGenerator.gui.GUI;
 import com.asofterspace.backupGenerator.integrityCheck.IntegrityCheckCtrl;
 import com.asofterspace.backupGenerator.output.OutputUtils;
@@ -22,8 +23,8 @@ import javax.swing.SwingUtilities;
 public class BackupGenerator {
 
 	public final static String PROGRAM_TITLE = "BackupGenerator";
-	public final static String VERSION_NUMBER = "0.0.3.1(" + Utils.TOOLBOX_VERSION_NUMBER + ")";
-	public final static String VERSION_DATE = "15. September 2020 - 27. November 2026";
+	public final static String VERSION_NUMBER = "0.0.3.2(" + Utils.TOOLBOX_VERSION_NUMBER + ")";
+	public final static String VERSION_DATE = "15. September 2020 - 29. November 2026";
 
 	public final static String USE_STATUS_FILE = "useStatusFile";
 	public final static String STATUS_FILE_PATH = "statusFilePath";
@@ -92,6 +93,8 @@ public class BackupGenerator {
 		OutputUtils.println("Loading database...");
 
 		Database database = new Database();
+
+		FolderBasedBackupConfigCtrl.init();
 
 		OutputUtils.println("Saving database...");
 
