@@ -482,7 +482,8 @@ public class BackupCtrl {
 					if (currentFolderBackupConfig == null) {
 						currentFolderBackupConfig = new FolderBasedBackupConfig(curSources);
 					}
-					if (!currentFolderBackupConfig.isSmallerFileAllowed(sourceFile.getLocalFilename())) {
+					boolean newOneIsEmpty = (sourceSizel < 1l);
+					if (!currentFolderBackupConfig.isSmallerFileAllowed(sourceFile.getLocalFilename(), newOneIsEmpty)) {
 						// ... report an alarm and skip backing up this file!
 						checkCounter++;
 						OutputUtils.printerrln("Already backed-up old file " + destFile.getAbsoluteFilename() +

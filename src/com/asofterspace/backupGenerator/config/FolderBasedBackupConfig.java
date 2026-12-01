@@ -13,10 +13,12 @@ import java.util.List;
 public class FolderBasedBackupConfig {
 
 	private final static String KEY_ACCEPT_SMALLER_FILES = "acceptSmallerFiles";
+	private final static String KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES = "acceptSmallerButNotEmptyFiles";
 	private final static String KEY_ACCEPT_SMALLER_FILES_START = "acceptSmallerFilesStartingWith";
 
 	// by default, smaller files on current version than on previous backup are not allowed
 	private boolean acceptSmallerFiles = false;
+	private boolean acceptSmallerButNotEmptyFiles = false;
 	private String acceptSmallerFilesStartingWith = null;
 
 
@@ -30,6 +32,11 @@ public class FolderBasedBackupConfig {
 					acceptSmallerFiles =
 						rec.getBoolean(KEY_ACCEPT_SMALLER_FILES, acceptSmallerFiles);
 
+					// if KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES is set, read it;
+					// if not, use preset default value of acceptSmallerButNotEmptyFiles as default
+					acceptSmallerButNotEmptyFiles =
+						rec.getBoolean(KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES, acceptSmallerButNotEmptyFiles);
+
 					// if KEY_ACCEPT_SMALLER_FILES_START is set, use it;
 					// if not, keep acceptSmallerFilesStartingWith as null
 					acceptSmallerFilesStartingWith =
@@ -39,13 +46,19 @@ public class FolderBasedBackupConfig {
 		}
 	}
 
-	public boolean isSmallerFileAllowed(String localFileName) {
+	public boolean isSmallerFileAllowed(String localFileName, boolean newOneIsEmpty) {
 
 		if (localFileName != null) {
 			if (acceptSmallerFilesStartingWith != null) {
 				if (localFileName.startsWith(acceptSmallerFilesStartingWith)) {
 					return true;
 				}
+			}
+		}
+
+		if (acceptSmallerButNotEmptyFiles) {
+			if (!newOneIsEmpty) {
+				return true;
 			}
 		}
 
