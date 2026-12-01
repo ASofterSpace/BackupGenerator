@@ -40,6 +40,8 @@ public class FolderBasedBackupConfigCtrl {
 			e.printStackTrace(System.err);
 			System.exit(1);
 		}
+
+		folderBasedConfig.save();
 	}
 
 	public static Record getConfigForDir(Directory directory) {
