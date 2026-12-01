@@ -452,6 +452,23 @@ public class BackupCtrl {
 			}
 
 			File destFile = new File(curDestination, sourceFile.getLocalFilename());
+
+			/*
+			// if we wanted to refuse following symlinks, we could maybe do something like this...
+			// but then again, it is not necessary that the parent-local-names must be inconsistent:
+			String absoluteSourceFileName = sourceFile.getAbsoluteFilename();
+			String absoluteDestFileName = destFile.getAbsoluteFilename();
+			String localSourceParentDirName = (new File(absoluteSourceFileName)).getParentDirectory().getLocalDirname();
+			String localDestParentDirName = (new File(absoluteDestFileName)).getParentDirectory().getLocalDirname();
+			if (!localSourceParentDirName.equals(localDestParentDirName)) {
+				OutputUtils.printerrln("Backup file " + destFile.getAbsoluteFilename() +
+					" and source file " + sourceFile.getAbsoluteFilename() +
+					" have different parent dir local names - refusing to backup, " +
+					" as this indicates we are just looking at symlinks!" , true);
+				continue;
+			}
+			*/
+
 			// the backed up file already exists...
 			if (destFile.exists()) {
 				Long destSize = destFile.getSize();
