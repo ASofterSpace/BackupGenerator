@@ -44,6 +44,9 @@ public class FolderBasedBackupConfigCtrl {
 
 	public static Record getConfigForDir(Directory directory) {
 		String dirPath = directory.getCanonicalDirname();
+		if (!dirPath.endsWith("/")) {
+			dirPath += "/";
+		}
 
 		Record result = pathToConfigMap.get(dirPath);
 		if (result != null) {
