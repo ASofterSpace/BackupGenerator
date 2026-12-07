@@ -14,12 +14,14 @@ public class FolderBasedBackupConfig {
 
 	private final static String KEY_ACCEPT_SMALLER_FILES = "acceptSmallerFiles";
 	private final static String KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES = "acceptSmallerButNotEmptyFiles";
+	private final static String KEY_ACCEPT_SMALLER_FILES_90_PERC_SD = "acceptSmallerFilesWithin90PercentSizeDiff";
 	private final static String KEY_ACCEPT_SMALLER_FILES_95_PERC_SD = "acceptSmallerFilesWithin95PercentSizeDiff";
 	private final static String KEY_ACCEPT_SMALLER_FILES_START = "acceptSmallerFilesStartingWith";
 
 	// by default, smaller files on current version than on previous backup are not allowed
 	private boolean acceptSmallerFiles = false;
 	private boolean acceptSmallerButNotEmptyFiles = false;
+	private boolean acceptSmallerFilesWithin90PercentSizeDiff = false;
 	private boolean acceptSmallerFilesWithin95PercentSizeDiff = false;
 	private String acceptSmallerFilesStartingWith = null;
 
@@ -40,8 +42,13 @@ public class FolderBasedBackupConfig {
 					acceptSmallerButNotEmptyFiles =
 						rec.getBoolean(KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES, acceptSmallerButNotEmptyFiles);
 
+					// if KEY_ACCEPT_SMALLER_FILES_90_PERC_SD is set, read it;
+					// if not, use preset default value of acceptSmallerFilesWithin90PercentSizeDiff as default
+					acceptSmallerFilesWithin90PercentSizeDiff =
+						rec.getBoolean(KEY_ACCEPT_SMALLER_FILES_90_PERC_SD, acceptSmallerFilesWithin90PercentSizeDiff);
+
 					// if KEY_ACCEPT_SMALLER_FILES_95_PERC_SD is set, read it;
-					// if not, use preset default value of acceptSmallerButNotEmptyFiles as default
+					// if not, use preset default value of acceptSmallerFilesWithin95PercentSizeDiff as default
 					acceptSmallerFilesWithin95PercentSizeDiff =
 						rec.getBoolean(KEY_ACCEPT_SMALLER_FILES_95_PERC_SD, acceptSmallerFilesWithin95PercentSizeDiff);
 
@@ -85,6 +92,16 @@ public class FolderBasedBackupConfig {
 				return true;
 			}
 			if ((newSize * 100) / oldSize >= 95) {
+				return true;
+			}
+		}
+
+		if (acceptSmallerFilesWithin90PercentSizeDiff) {
+			// prevent div by 0
+			if (oldSize < 1) {
+				return true;
+			}
+			if ((newSize * 100) / oldSize >= 90) {
 				return true;
 			}
 		}
