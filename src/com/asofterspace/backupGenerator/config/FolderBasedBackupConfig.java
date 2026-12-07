@@ -14,11 +14,13 @@ public class FolderBasedBackupConfig {
 
 	private final static String KEY_ACCEPT_SMALLER_FILES = "acceptSmallerFiles";
 	private final static String KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES = "acceptSmallerButNotEmptyFiles";
+	private final static String KEY_ACCEPT_SMALLER_FILES_95_PERC_SD = "acceptSmallerFilesWithin95PercentSizeDiff";
 	private final static String KEY_ACCEPT_SMALLER_FILES_START = "acceptSmallerFilesStartingWith";
 
 	// by default, smaller files on current version than on previous backup are not allowed
 	private boolean acceptSmallerFiles = false;
 	private boolean acceptSmallerButNotEmptyFiles = false;
+	private boolean acceptSmallerFilesWithin95PercentSizeDiff = false;
 	private String acceptSmallerFilesStartingWith = null;
 
 
@@ -37,6 +39,11 @@ public class FolderBasedBackupConfig {
 					acceptSmallerButNotEmptyFiles =
 						rec.getBoolean(KEY_ACCEPT_SMALLER_NOT_EMPTY_FILES, acceptSmallerButNotEmptyFiles);
 
+					// if KEY_ACCEPT_SMALLER_FILES_95_PERC_SD is set, read it;
+					// if not, use preset default value of acceptSmallerButNotEmptyFiles as default
+					acceptSmallerFilesWithin95PercentSizeDiff =
+						rec.getBoolean(KEY_ACCEPT_SMALLER_FILES_95_PERC_SD, acceptSmallerFilesWithin95PercentSizeDiff);
+
 					// if KEY_ACCEPT_SMALLER_FILES_START is set, use it;
 					// if not, keep acceptSmallerFilesStartingWith as null
 					acceptSmallerFilesStartingWith =
@@ -46,7 +53,7 @@ public class FolderBasedBackupConfig {
 		}
 	}
 
-	public boolean isSmallerFileAllowed(String localFileName, boolean newOneIsEmpty) {
+	public boolean isSmallerFileAllowed(String localFileName, boolean newOneIsEmpty, long oldSize, long newSize) {
 
 		if (localFileName != null) {
 			if (acceptSmallerFilesStartingWith != null) {
@@ -58,6 +65,16 @@ public class FolderBasedBackupConfig {
 
 		if (acceptSmallerButNotEmptyFiles) {
 			if (!newOneIsEmpty) {
+				return true;
+			}
+		}
+
+		if (acceptSmallerFilesWithin95PercentSizeDiff) {
+			// prevent div by 0
+			if (oldSize < 1) {
+				return true;
+			}
+			if ((newSize * 100) / oldSize >= 95) {
 				return true;
 			}
 		}
