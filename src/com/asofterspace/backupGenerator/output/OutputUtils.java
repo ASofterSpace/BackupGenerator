@@ -22,7 +22,7 @@ public class OutputUtils {
 
 	private static String target;
 
-	private static boolean printDirectories = false;
+	private static boolean printDirectories = true;
 
 	private static StringBuilder errorText = new StringBuilder();
 
