@@ -29,10 +29,12 @@ public class FolderBasedBackupConfigCtrl {
 			for (String key : root.getKeys()) {
 				if (key != null) {
 					// we ensure keys always have trailing slashes
-					if (!key.endsWith("/")) {
-						key += "/";
+					String adjustedKey = key;
+					if (!adjustedKey.endsWith("/")) {
+						adjustedKey += "/";
 					}
-					pathToConfigMap.put(key, root.get(key));
+					// System.out.println("DEBUG: Putting for " + key + " this: " + root.get(key));
+					pathToConfigMap.put(adjustedKey, root.get(key));
 				}
 			}
 		} catch (JsonParseException e) {
@@ -46,11 +48,14 @@ public class FolderBasedBackupConfigCtrl {
 
 	public static Record getConfigForDir(Directory directory) {
 		String dirPath = directory.getCanonicalDirname();
+		// System.out.println("DEBUG: GET 1 :: " + dirPath);
 		if (!dirPath.endsWith("/")) {
 			dirPath += "/";
 		}
+		// System.out.println("DEBUG: GET 2 :: " + dirPath);
 
 		Record result = pathToConfigMap.get(dirPath);
+		// System.out.println("DEBUG: GET 3 :: " + result);
 		if (result != null) {
 			return result;
 		}

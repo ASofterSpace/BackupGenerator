@@ -4,6 +4,7 @@
  */
 package com.asofterspace.backupGenerator;
 
+import com.asofterspace.backupGenerator.config.FolderBasedBackupConfig;
 import com.asofterspace.backupGenerator.config.FolderBasedBackupConfigCtrl;
 import com.asofterspace.backupGenerator.gui.GUI;
 import com.asofterspace.backupGenerator.integrityCheck.IntegrityCheckCtrl;
@@ -112,6 +113,12 @@ public class BackupGenerator {
 		while (!guiVisible) {
 			Utils.sleep(1000);
 		}
+
+		/* DEBUG
+		List<Directory> dirs = new ArrayList<>();
+		dirs.add(new Directory("enter directories to test here"));
+		FolderBasedBackupConfig testConf = new FolderBasedBackupConfig(dirs);
+		*/
 
 		OutputUtils.println("Starting backupCtrl...");
 

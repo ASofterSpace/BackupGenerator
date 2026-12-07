@@ -28,6 +28,7 @@ public class FolderBasedBackupConfig {
 		for (Directory folder : folders) {
 			if (folder != null) {
 				Record rec = FolderBasedBackupConfigCtrl.getConfigForDir(folder);
+				// System.out.println("DEBUG: rec is: " + rec);
 				if (rec != null) {
 					// if KEY_ACCEPT_SMALLER_FILES is set, read it;
 					// if not, use preset default value of acceptSmallerFiles as default
@@ -49,6 +50,15 @@ public class FolderBasedBackupConfig {
 					acceptSmallerFilesStartingWith =
 						rec.getString(KEY_ACCEPT_SMALLER_FILES_START);
 				}
+
+				/*
+				System.out.println("DEBUG: For " + folder.getCanonicalDirname() + " we have:\n" +
+					"acceptSmallerFiles: " + acceptSmallerFiles + "\n" +
+					"acceptSmallerButNotEmptyFiles: " + acceptSmallerButNotEmptyFiles + "\n" +
+					"acceptSmallerFilesWithin95PercentSizeDiff: " + acceptSmallerFilesWithin95PercentSizeDiff + "\n" +
+					"acceptSmallerFilesStartingWith: " + acceptSmallerFilesStartingWith
+				);
+				*/
 			}
 		}
 	}
